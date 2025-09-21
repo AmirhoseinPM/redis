@@ -1,0 +1,2 @@
+user default off
+user spring_user on >__REDIS_PASS__ ~* +@read +@write +ping +info

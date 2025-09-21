@@ -1,0 +1,32 @@
+services:
+  redis:
+    image: redis:7.0-alpine
+    container_name: redis-secure
+    entrypoint: ["/usr/local/bin/docker-entrypoint.sh"]
+    user: "redis"   # ✅ اجرا با یوزر redis نه root
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+      - ./redis/redis.conf:/usr/local/etc/redis/redis.conf:ro
+      - ./redis/users.acl.template:/usr/local/etc/redis/users.acl.template:ro
+      - ./redis/docker-entrypoint.sh:/usr/local/bin/docker-entrypoint.sh:ro
+      - ./certs:/certs:ro
+      - ./secrets:/run/secrets:ro
+    networks:
+      - redisnet
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "-h", "127.0.0.1", "-p", "6379", "--tls", "--cacert", "/certs/ca/ca.crt", "PING"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  redis-data:
+
+networks:
+  redisnet:
+    driver: bridge
+
+

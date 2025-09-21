@@ -1,0 +1,9 @@
+# format: user <name> on >password ~<keys> +<commands>
+# default user is disabled for safety
+user default off
+
+# A restricted user for Spring Boot
+user spring_user on >REPLACE_WITH_STRONG_PASSWORD ~* +@read +@write +ping +info
+
+# Optionally: create a read-only user
+# user readonly on >READONLY_STRONG_PASS ~* +@read +ping
