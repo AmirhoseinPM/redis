@@ -1,0 +1,79 @@
+
+services:
+#  app:
+#    image: spring-redis:latest
+#    depends_on:
+#      - redis-node1
+#      - redis-node2
+#      - redis-node3
+#    environment:
+#      - SPRING_PROFILES_ACTIVE=redis-plain
+#      - REDIS_PASSWORD=${REDIS_PASSWORD}
+#    env_file:
+#      - ./.env
+#    ports:
+#      - "8080:8080"
+  redis-node1:
+    image: redis:7.2
+    environment:
+      - REDIS_PASSWORD=${REDIS_PASSWORD}
+    env_file:
+      - ./.env
+    command: >
+      redis-server --port 6379
+                   --cluster-enabled yes
+                   --cluster-config-file nodes.conf
+                   --cluster-node-timeout 5000
+                   --appendonly yes
+                   --requirepass ${REDIS_PASSWORD}
+                   --masterauth ${REDIS_PASSWORD}
+    ports:
+      - "6379:6379"
+
+  redis-node2:
+    image: redis:7.2
+    environment:
+      - REDIS_PASSWORD=${REDIS_PASSWORD}
+    env_file:
+      - ./.env
+    command: >
+      redis-server --port 6379
+                   --cluster-enabled yes
+                   --cluster-config-file nodes.conf
+                   --cluster-node-timeout 5000
+                   --appendonly yes
+                   --requirepass ${REDIS_PASSWORD}
+                   --masterauth ${REDIS_PASSWORD}
+    ports:
+      - "6380:6379"
+
+  redis-node3:
+    image: redis:7.2
+    environment:
+      - REDIS_PASSWORD=${REDIS_PASSWORD}
+    env_file:
+      - ./.env
+    command: >
+      redis-server --port 6379
+                   --cluster-enabled yes
+                   --cluster-config-file nodes.conf
+                   --cluster-node-timeout 5000
+                   --appendonly yes
+                   --requirepass ${REDIS_PASSWORD}
+                   --masterauth ${REDIS_PASSWORD}
+    ports:
+      - "6381:6379"
+
+  redis-cluster-creator:
+    image: redis:7.2
+    depends_on:
+      - redis-node1
+      - redis-node2
+      - redis-node3
+    environment:
+      - REDIS_PASSWORD=${REDIS_PASSWORD}
+    env_file:
+      - ./.env
+    entrypoint: >
+      sh -c "sleep 5 &&
+             echo 'yes' | redis-cli -a ${REDIS_PASSWORD} --cluster create redis-node1:6379 redis-node2:6379 redis-node3:6379 --cluster-replicas 0"

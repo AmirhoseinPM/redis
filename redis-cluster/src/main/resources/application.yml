@@ -1,0 +1,79 @@
+REDIS_PASSWORD: redispass
+
+spring:
+  data:
+    redis:
+#      sentinel:
+#        master: mymaster
+#        nodes:  rediss://redis-sentinel1:26379,rediss://redis-sentinel2:26379,rediss://redis-sentinel3:26379
+      cluster:
+        nodes: 192.168.1.7:6379,192.168.1.7:6380,192.168.1.7:6381
+      password: ${REDIS_PASSWORD}
+      timeout: 2000
+
+redisson:
+  ssl:
+    enabled: true
+    key-store: file:/app/certs/client-keystore.p12
+    key-store-password: changeit
+    trust-store: file:/app/certs/client-truststore.p12
+    trust-store-password: changeit
+#---
+#spring:
+#  config:
+#    active:
+#      on-profile: redis-mtls
+#  data:
+#    redis:
+#      mode: cluster
+#      cluster:
+#        nodes: rediss://redis-node1:6379,rediss://redis-node2:6379,rediss://redis-node3:6379
+#      timeout: 2000
+#      password: ${REDIS_PASSWORD}
+#
+#redisson:
+#  ssl:
+#    enabled: true
+#    key-store: file:/app/certs/client-keystore.p12
+#    key-store-password: changeit
+#    trust-store: file:/app/certs/client-truststore.p12
+#    trust-store-password: changeit
+#
+#---
+#spring:
+#  config:
+#    activate:
+#      on-profile: redis-sentinel-plain
+#  data:
+#    redis:
+#      sentinel:
+#        master: mymaster
+#        nodes: redis://redis-sentinel1:26379,redis://redis-sentinel2:26379,redis://redis-sentinel3:26379
+#      password: ${REDIS_PASSWORD}
+#
+#redisson:
+#  ssl:
+#    enabled: true
+#    key-store: ""
+#    key-store-password: ""
+#    trust-store: ""
+#    trust-store-password: ""
+#---
+#spring:
+#  config:
+#    activate:
+#      on-profile: redis-sentinel-mtls
+#  data:
+#    redis:
+#      sentinel:
+#        master: mymaster
+#        nodes:  rediss://redis-sentinel1:26379,rediss://redis-sentinel2:26379,rediss://redis-sentinel3:26379
+#      password: ${REDIS_PASSWORD}
+#
+#redisson:
+#  ssl:
+#    enabled: true
+#    key-store: file:/app/certs/client-keystore.p12
+#    key-store-password: changeit
+#    trust-store: file:/app/certs/client-truststore.p12
+#    trust-store-password: changeit
